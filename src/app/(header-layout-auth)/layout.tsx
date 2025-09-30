@@ -1,7 +1,7 @@
 "use client"
 
 import { Layout, Menu, Switch, Typography, message, Avatar, Dropdown, Space, Spin } from 'antd';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from "next/link";
 import {
@@ -66,7 +66,7 @@ export default function DashboardLayout({
   };
 
   // Check authentication with token validation
-  const checkAuth = () => {
+  const checkAuth = useCallback(() => {
     const authToken = localStorage.getItem('authToken');
     const loginStatus = localStorage.getItem('isLoggedIn');
     const userData = localStorage.getItem('user');
@@ -100,7 +100,7 @@ export default function DashboardLayout({
     }
 
     return false;
-  };
+  }, [router]);
 
   useEffect(() => {
     setMounted(true);
@@ -157,7 +157,7 @@ export default function DashboardLayout({
       window.removeEventListener('themeChange', handleThemeChange);
       window.removeEventListener('storage', handleStorageChange);
     };
-  }, [router]);
+  }, [router, checkAuth]);
 
   const handleThemeChange = (newDark: boolean) => {
     setDark(newDark);

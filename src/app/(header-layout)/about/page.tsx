@@ -1,11 +1,11 @@
 "use client";
 import React from "react";
-import { Card, Typography, Row, Col, Avatar, Button, Space } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import { Card, Typography, Row, Col, Button, Space } from "antd";
 
-const { Title, Paragraph, Text } = Typography;
 
 export default function AboutPage() {
+    const { Title, Paragraph, Text } = Typography;
+    
     return (
         <div style={{ padding: 24 }}>
             <Card variant="borderless" style={{ maxWidth: 1000, margin: "0 auto" }}>

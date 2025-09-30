@@ -1,23 +1,10 @@
 "use client"
 
 import '@ant-design/v5-patch-for-react-19';
-import { Geist, Geist_Mono } from "next/font/google";
 import { useState, useEffect } from "react";
-import { ConfigProvider, theme as antdTheme, Layout, Typography, Space } from 'antd';
+import { Layout, Typography, Space } from 'antd';
 import AppHeader from "@/components/AppHeader";
 import dayjs from "dayjs";
-import { colors } from "@/constants";
-import Script from "next/script";
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
 
 const { Content, Footer } = Layout;
 const { Text } = Typography;
@@ -28,6 +15,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     const [dark, setDark] = useState<boolean | null>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [user, setUser] = useState<any>(null);
 
     useEffect(() => {
